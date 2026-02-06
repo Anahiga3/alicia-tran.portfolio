@@ -1,0 +1,335 @@
+body {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    font-family: 'Times New Roman', Times, serif;
+    }
+
+#img-container{
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+#titre{
+    width: 40vw;
+    position: absolute;
+    top:-5%;
+    right: 13%;
+}
+
+#disabled{
+    text-decoration:line-through white;
+}
+
+.image{
+    display:inline-block;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.txt{
+    /* display: inline-block; */
+    vertical-align: middle;
+    margin: 20px 0px;
+    /* font-size: 1.5em; */
+}
+
+/*########################################################################*/
+/* Style revisité pour la galerie photo ! */
+#galerie {
+    padding: 80px 0;
+    background-color: #444444; /* le fond de la galerie d'origine */
+    color: white;
+}
+
+/* Pas de hauteur fixe pour responsive sur mobile */
+.gallery-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Espace vertical entre les images d'une même colonne */
+}
+
+.img-gallery {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    cursor: zoom-in;
+    transition: all 0.4s ease-in-out;
+    position: relative;
+    z-index: 1;
+}
+
+/* Classe activée au clic via JavaScript */
+/* Style de la boîte qui contient l'image agrandie */
+#lightbox {
+    position: fixed;
+    z-index: 10000; /* Très élevé pour être au-dessus du menu */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden; /* Caché par défaut */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    cursor: zoom-out;
+}
+
+#lightbox.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+#lightbox img {
+    max-width: 90%;
+    max-height: 85%;
+    transform: scale(0.8);
+    transition: transform 0.3s ease-out;
+    object-fit: contain; /* Garde les proportions */
+}
+
+#lightbox.active img {
+    transform: scale(1); /* L'effet de zoom pur */
+}
+
+/* Garde ton effet de survol simple sur la galerie */
+.img-gallery:hover {
+    transform: scale(1.02);
+    cursor: zoom-in;
+}
+
+/* Effet de survol */
+.img-gallery:hover {
+    transform: scale(1.02);
+    filter: brightness(1.1);
+}
+
+/* Pour le texte en dessous, j'ai gardé ce que j'avais fait au tout début parce que ça marche */
+.description {
+    max-width: 800px;
+    margin: 40px auto;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+.description{
+    width:80%;
+    margin: 0 auto;
+    /* font-size: 1.5em; */
+
+}
+/*########################################################################*/
+
+section{
+    padding-top: 70px;
+}
+
+.tab{
+    border: solid black 1px;
+    width:100vw;
+    height: auto;
+}
+
+.col{
+    width: 50vw;
+    border: solid black 1px;
+    text-align: center;
+}
+
+@font-face {
+    font-family: 'maPolice';
+    src: url('./fonts/SuperGroovy-Regular.ttf');
+    font-weight: normal;
+}
+
+#fleche{
+    width: 60px;
+    height: 60px;
+    background-color: white;
+}
+
+#new-pagelink{
+    color:black;
+    background-color: #E76800;
+}
+
+#home{
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+}
+
+h1{
+    font-family: 'maPolice';
+    font-size: 4em;
+    text-align: center;
+}
+
+h3{
+    font-family: 'maPolice';
+    font-size: 2em;
+    text-align: center;
+}
+
+#retour-index{
+    position: absolute;
+    top: 2%;
+    left: 1%;
+    color:black;
+    background-color: #E76800;
+}
+
+footer{
+    height: 300px;
+    margin-top: 50px;
+    text-align: center;
+    padding-top: 60px;
+    background-color: #E76800;
+    color: white;
+}
+
+.social{
+    height:100px;
+}
+#facebook{
+    height:70px;
+}
+
+/*########################################################################*/
+/* Style pour les vidéos youtubes intégrées */
+
+.video-link {
+    color: rgb(26, 5, 222);
+    text-decoration: underline;
+}
+
+/* Le conteneur définit le ratio 4:3 */
+.video-responsive {
+    position: relative;
+    padding-bottom: 55%; /* Ratio 4:3 (3/4 = 0.75) */
+    height: 0;
+    overflow: hidden;
+    max-width: 100%
+}
+
+/* L'iframe s'étire pour remplir le conteneur sans bordures */
+.video-responsive iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/*########################################################################*/
+/* Style du menu de navigation */
+.main-nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 10px 0;
+    /* Effet de verre : flou d'arrière-plan */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.05); /* Très léger voile blanc */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px; /* Espace entre les liens */
+}
+
+/* Style des liens (anciennement tes boutons) */
+.nav-link {
+    text-decoration: none !important; /* Enlève le soulignement bleu */
+    color: #000000 !important;      /* Force la couleur NOIRE */
+    font-family: 'Times New Roman', serif; /* Ou ta police 'maPolice' si tu préfères */
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px; /* Espacement des lettres pour un look pro */
+    position: relative;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+/* Animation de la barre orange au survol */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #E76800; /* Ton orange fétiche */
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #E76800;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* On masque le lien désactivé proprement, genre un bouton sur la nav comme 'illustrations' alors qu'il n'y en pas pas. */
+/* Alicia tu es priée de détailler une explication sinon ton futur toi (moi) pourra pas comprendre ! */
+#disabled {
+    opacity: 0.3;
+    pointer-events: none;
+    text-decoration: line-through;
+}
+
+/*########################################################################*/
+/* Carrousel des affiches */
+
+/* Conteneur principal du scroll */
+/* Style harmonisé avec la galerie photo */
+#affiches {
+    margin: 80px 0;
+    background-color: #444444; /* Même gris que ma galerie */
+    color: white; /* Texte en blanc */
+}
+
+/* Conteneur principal du scroll */
+.affiche-scroll-container {
+    display: flex;
+    gap: 30px;
+    overflow-x: auto;
+    padding: 40px 0; /* Pour l'ambiance */
+    justify-content: center; /* Pour centrer les affiches */
+}
+
+/* Chaque bloc d'affiche */
+.affiche-card {
+    flex: 0 0 auto;
+    text-align: center;
+}
+
+.affiche-card img {
+    height: 70vh; /* Taille adaptée pour voir l'affiche entière sans scroll */
+    width: auto;
+    border-radius: 4px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    transition: transform 0.3s ease;
+}
+
+.affiche-card img:hover {
+    transform: scale(1.03);
+}
+
+.affiche-card p {
+    margin-top: 15px;
+    color: #ededed; /* Gris clair pour la légende */
+    font-style: italic;
+}
